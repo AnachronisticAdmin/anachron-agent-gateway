@@ -31,7 +31,17 @@ go run ./cmd/gateway-demo -allow-synthetic-write
 go run ./cmd/gateway-demo -cancel
 ```
 
-The first command denies the action, the second permits only the fake agent's temporary-file write and the third cancels while paused. Each command checks its result, reports zero live sessions after the decision and removes its temporary workspace.
+The fake agent pauses before it writes a file. Each command prints one JSON record. Read `decision` and `syntheticFileCreated` together to see what the host allowed.
+
+| Demo option | `decision` | `finalState` | `syntheticFileCreated` |
+| --- | --- | --- | --- |
+| Default | `reject` | `completed` | `false` |
+| `-allow-synthetic-write` | `allow-once` | `completed` | `true` |
+| `-cancel` | `cancel` | `canceled` | `false` |
+
+Both rejection and approval finish the task. Only the approval creates the temporary file. Every run checks that the file was absent before the decision, reports `liveSessionsAfterDecision` as `0` and removes the temporary workspace. [How the host matches a decision to a request](docs/permission-flow.md)
+
+The [workflow-engine case study](https://anachronconsulting.ai/project.html?slug=anachron-agent-gateway) follows a separate integration that dispatched work to four engines. The [ADE walkthrough](https://www.linkedin.com/feed/update/urn:li:ugcPost:7536144612604755968/) shows workflow test results and an operator declining a proposed browser click. The commands above exercise the local Go host and its synthetic agent.
 
 Run the full local checks and the separate bounded fuzz/compilation checks:
 

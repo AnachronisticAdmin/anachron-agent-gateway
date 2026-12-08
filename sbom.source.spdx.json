@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Anachron Agent Gateway source inventory",
-  "documentNamespace": "urn:sha256:8d8525707f7ef14e88f12030c1c7cc8d473f117f199f68c3ebf7b43cc7cd3ecd",
+  "documentNamespace": "urn:sha256:b4b9da5562135332b7a165b04a307ae79e52709b1e2aa4ab4a0e7af9094ad7b4",
   "creationInfo": {
-    "created": "2026-10-23T05:18:04Z",
+    "created": "2026-12-08T19:50:21Z",
     "creators": [
       "Tool: anachron-agent-gateway-source-sbom"
     ]
@@ -28,7 +28,7 @@
         "packageVerificationCodeExcludedFiles": [
           "./sbom.source.spdx.json"
         ],
-        "packageVerificationCodeValue": "f75595d612d9d3260bd4b63c73fc19a8f6d0ba22"
+        "packageVerificationCodeValue": "6fe304d90990ba873f493761056c2e6c9c646ccf"
       },
       "versionInfo": "0.1.0-alpha.1-dev"
     },
@@ -222,11 +222,11 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4804819b6fe1b0530f954196e44c68fd1be30cdf667981e830caaab073e3f930"
+          "checksumValue": "e6333d6f6014c875cf4b50e75557f270e594bce483bfb2c58d6d063159307d02"
         },
         {
           "algorithm": "SHA1",
-          "checksumValue": "dcb7cd048525f876a0c77613072032dfe39ac63a"
+          "checksumValue": "c46253c445647c418d8d82cb302aa0b9fa69c6ec"
         }
       ],
       "licenseConcluded": "NOASSERTION",
